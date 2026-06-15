@@ -47,7 +47,6 @@ class World final : public internal::IWorldInternal {
         return _componentStorages;
     }
 
-    // TODO: зачем это?
     template <typename T> std::shared_ptr<ComponentStorage<T>> GetRawStorage() {
         // Каждый тип компонента имеет свое ComponentStorage<T>.
         // Если storage уже создан, возвращаем его; если нет - создаем лениво.

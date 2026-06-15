@@ -21,7 +21,7 @@ void MovementSystem::OnUpdate() {
         position.Y += movement.Speed * movement.Direction.y * deltaTime;
 
         if (_playerComponents.Has(ent)) {
-            position.X = std::clamp(position.X, MinPlayerX, MaxPlayerX);
+            position.X = std::clamp(position.X, _config.PlayerRadius, _config.WindowWidth - _config.PlayerRadius);
         }
     }
 }

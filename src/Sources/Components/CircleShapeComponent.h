@@ -8,8 +8,7 @@ struct CircleShapeComponent {
     int PointsCount;
     sf::Color Color;
 
-    CircleShapeComponent(const float radius, const int pointsCount, const sf::Color color)
-        : Radius(radius), PointsCount(pointsCount), Color(color) {}
+    CircleShapeComponent(const float radius, const int pointsCount, const sf::Color color) : Radius(radius), PointsCount(pointsCount), Color(color) {}
 };
 
 #endif // CIRCLESHAPECOMPONENT_H

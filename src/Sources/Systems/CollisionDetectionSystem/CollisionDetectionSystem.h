@@ -24,26 +24,17 @@ class CollisionDetectionSystem final : public ISystem {
     Filter _gameStates;
 
     bool IsGameOver();
+    bool IntersectsBoxes(int firstEntity, int secondEntity);
     bool IntersectsBoxCircle(int boxEntity, int circleEntity);
+    bool IntersectsCircles(int firstEntity, int secondEntity);
+    void AddCollision(int firstEntity, int secondEntity);
 
   public:
     CollisionDetectionSystem(World& world)
-        : ISystem(world), _positions(world.GetStorage<PositionComponent>()),
-          _boxColliders(world.GetStorage<BoxColliderComponent>()),
-          _circleColliders(world.GetStorage<CircleColliderComponent>()),
-          _collisions(world.GetStorage<CollisionComponent>()),
-          _gameStatesStorage(world.GetStorage<GameStateComponent>()),
-          _collidables(FilterBuilder(world).With<CollisionComponent>().Build()),
-          _boxes(FilterBuilder(world)
-                  .With<PositionComponent>()
-                  .With<BoxColliderComponent>()
-                  .With<CollisionComponent>()
-                  .Build()),
-          _circles(FilterBuilder(world)
-                  .With<PositionComponent>()
-                  .With<CircleColliderComponent>()
-                  .With<CollisionComponent>()
-                  .Build()),
+        : ISystem(world), _positions(world.GetStorage<PositionComponent>()), _boxColliders(world.GetStorage<BoxColliderComponent>()), _circleColliders(world.GetStorage<CircleColliderComponent>()),
+          _collisions(world.GetStorage<CollisionComponent>()), _gameStatesStorage(world.GetStorage<GameStateComponent>()), _collidables(FilterBuilder(world).With<CollisionComponent>().Build()),
+          _boxes(FilterBuilder(world).With<PositionComponent>().With<BoxColliderComponent>().With<CollisionComponent>().Build()),
+          _circles(FilterBuilder(world).With<PositionComponent>().With<CircleColliderComponent>().With<CollisionComponent>().Build()),
           _gameStates(FilterBuilder(world).With<GameStateComponent>().Build()) {}
 
     void OnInit() override;

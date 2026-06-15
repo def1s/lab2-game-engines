@@ -1,20 +1,9 @@
 #include "./ShootingSystem.h"
 
 #include <algorithm>
+#include <vector>
 
 void ShootingSystem::OnInit() {}
-
-void ShootingSystem::SpawnBullet(const PositionComponent& shooterPosition) {
-    const int bullet = world.CreateEntity();
-
-    _positions.Add(bullet, PositionComponent(shooterPosition.X, shooterPosition.Y - 48.f));
-    _movements.Add(bullet, MovementComponent(650.f, sf::Vector2f(0.f, -1.f)));
-    _rectangles.Add(bullet, RectangleShapeComponent(sf::Vector2f(8.f, 26.f), sf::Color::Red));
-    _boxColliders.Add(bullet, BoxColliderComponent(sf::Vector2f(8.f, 26.f)));
-    _collisions.Add(bullet, CollisionComponent());
-
-    _bullets.Add(bullet, BulletComponent());
-}
 
 void ShootingSystem::OnUpdate() {
     for (const auto stateEntity : _gameStates) {
@@ -30,14 +19,19 @@ void ShootingSystem::OnUpdate() {
         shooter.TimeLeft = std::max(0.f, shooter.TimeLeft - deltaTime);
     }
 
-    for (const auto event : _shootEvents) {
+    std::vector<int> events;
+    for (const int event : _shootEvents) {
+        events.push_back(event);
+    }
+
+    for (const int event : events) {
         for (const auto player : _players) {
             auto& shooter = _shooters.Get(player);
             if (shooter.TimeLeft > 0.f) {
                 continue;
             }
 
-            SpawnBullet(_positions.Get(player));
+            _gameFactory.CreateBullet(_positions.Get(player));
             shooter.TimeLeft = shooter.Cooldown;
         }
 

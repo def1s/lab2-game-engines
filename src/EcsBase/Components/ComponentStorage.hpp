@@ -121,7 +121,7 @@ template <typename T> class ComponentStorage final : public BaseComponentStorage
         return _id;
     }
 
-    const char* TypeName() const {
+    const char* TypeName() const override {
         return typeid(T).name();
     }
 };

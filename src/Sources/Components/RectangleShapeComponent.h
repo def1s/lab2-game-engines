@@ -8,8 +8,7 @@ struct RectangleShapeComponent {
     sf::Vector2f Size;
     sf::Color Color;
 
-    RectangleShapeComponent(const sf::Vector2f size, const sf::Color color)
-        : Size(size), Color(color) {}
+    RectangleShapeComponent(const sf::Vector2f size, const sf::Color color) : Size(size), Color(color) {}
 };
 
 #endif // RECTANGLESHAPECOMPONENT_H

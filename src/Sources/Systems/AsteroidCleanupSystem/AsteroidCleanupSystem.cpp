@@ -10,8 +10,8 @@ void AsteroidCleanupSystem::OnUpdate() {
     for (const auto asteroid : _asteroids) {
         const auto& position = _positions.Get(asteroid);
 
-        // TODO: это что такое? в глобальные переменные?
-        if (position.Y > 780.f || position.X < -120.f || position.X > 1400.f) {
+        const float margin = _config.AsteroidSizeMax * 2.f;
+        if (position.Y > _config.WindowHeight + margin || position.X < -margin || position.X > _config.WindowWidth + margin) {
             asteroidsToRemove.push_back(asteroid);
         }
     }

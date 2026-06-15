@@ -3,16 +3,17 @@
 
 #include "../World/World.h"
 
-class IInitializer
-{
-protected:
+class IInitializer {
+  protected:
     // Системы получают один общий World и через него создают сущности,
     // берут хранилища компонентов и строят фильтры.
     World& world;
 
-public:
-    IInitializer(World &world): world(world) {}
-    const World &GetWorld() const { return world; }
+  public:
+    IInitializer(World& world) : world(world) {}
+    const World& GetWorld() const {
+        return world;
+    }
 
     virtual ~IInitializer() = default;
 
@@ -21,4 +22,4 @@ public:
     virtual void OnInit() = 0;
 };
 
-#endif //IINITIALIZER_H
+#endif // IINITIALIZER_H

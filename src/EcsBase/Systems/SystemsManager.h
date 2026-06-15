@@ -4,11 +4,10 @@
 #include <memory>
 #include <vector>
 
-#include "ISystem.h"
 #include "../World/World.h"
+#include "ISystem.h"
 
-class SystemsManager
-{
+class SystemsManager {
     // Инициализаторы, добавленные после последнего Initialize().
     // Они еще не получали OnInit().
     std::vector<std::shared_ptr<IInitializer>> _newInitializers;
@@ -20,7 +19,8 @@ class SystemsManager
     std::vector<std::shared_ptr<ISystem>> _systems;
 
     World& _world;
-public:
+
+  public:
     SystemsManager(World& world);
 
     SystemsManager& AddInitializer(std::shared_ptr<IInitializer> initializer);
@@ -30,6 +30,4 @@ public:
     void Update();
 };
 
-
-
-#endif //SYSTEMSMANAGER_H
+#endif // SYSTEMSMANAGER_H

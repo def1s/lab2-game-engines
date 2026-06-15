@@ -1,23 +1,20 @@
 #ifndef FILTERBUILDER_H
 #define FILTERBUILDER_H
 
-#include "Filter.h"
 #include "../World/World.h"
+#include "Filter.h"
 
-class FilterBuilder
-{
+class FilterBuilder {
     World& _world;
 
     // Хранилища компонентов, которые должны быть у сущности,
     // чтобы она попала в итоговый Filter.
     std::vector<std::shared_ptr<BaseComponentStorage>> _componentStorages;
 
-public:
+  public:
     FilterBuilder(World& world);
 
-    template <typename T>
-    FilterBuilder& With()
-    {
+    template <typename T> FilterBuilder& With() {
         // Просим World выдать storage нужного типа.
         // Если такого storage еще нет, он будет создан пустым.
         auto storage = _world.GetRawStorage<T>();
@@ -29,4 +26,4 @@ public:
     Filter Build() const;
 };
 
-#endif //FILTERBUILDER_H
+#endif // FILTERBUILDER_H

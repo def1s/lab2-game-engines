@@ -24,8 +24,7 @@ class Filter {
     size_t FindMinComponentStorage() const;
 
   public:
-    Filter(World& world,
-        const std::vector<std::shared_ptr<BaseComponentStorage>>& componentStorages);
+    Filter(World& world, const std::vector<std::shared_ptr<BaseComponentStorage>>& componentStorages);
 
     class Iterator {
         World& _world;
@@ -51,11 +50,7 @@ class Filter {
         using value_type = int;
         using difference_type = std::ptrdiff_t;
 
-        Iterator(World& world,
-            const std::vector<std::shared_ptr<BaseComponentStorage>>& storages,
-            const std::span<const int>& minStorageEntities,
-            const size_t minStorageIndex,
-            const size_t current);
+        Iterator(World& world, const std::vector<std::shared_ptr<BaseComponentStorage>>& storages, const std::span<const int>& minStorageEntities, const size_t minStorageIndex, const size_t current);
 
         value_type operator*() const;
 

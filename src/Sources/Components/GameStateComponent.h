@@ -2,8 +2,8 @@
 #define GAMESTATECOMPONENT_H
 
 struct GameStateComponent {
-    int Score = 0;
     bool GameOver = false;
+    int FinalScore = 0;
 };
 
 #endif // GAMESTATECOMPONENT_H

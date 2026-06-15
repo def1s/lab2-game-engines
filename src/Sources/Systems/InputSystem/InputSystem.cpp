@@ -25,13 +25,30 @@ void InputSystem::HandleKey(const sf::Keyboard::Scancode scancode, const bool pr
 
 void InputSystem::OnInit() {}
 
+bool InputSystem::IsGameOver() {
+    for (const int entity : _gameStates) {
+        return _gameStatesStorage.Get(entity).GameOver;
+    }
+    return false;
+}
+
 void InputSystem::OnUpdate() {
-    while (const std::optional event = _window.pollEvent()) {
+    while (const std::optional event = _window.PollEvent()) {
+        _window.ProcessEvent(*event);
+
         if (event->is<sf::Event::Closed>()) {
-            _window.close();
+            _window.Close();
         }
 
         if (const auto keyPressed = event->getIf<sf::Event::KeyPressed>()) {
+            if (IsGameOver()) {
+                _moveLeft = false;
+                _moveRight = false;
+                const int eventEntity = world.CreateEntity();
+                _restartEvents.Add(eventEntity, RestartEvent());
+                continue;
+            }
+
             HandleKey(keyPressed->scancode, true);
 
             if (IsShoot(keyPressed->scancode)) {

@@ -15,7 +15,7 @@ void CollisionResolveSystem::OnUpdate() {
         return;
     }
 
-    std::unordered_set<int> entitiesToRemove;
+    std::unordered_set<int> destroyedAsteroids;
 
     for (const auto bullet : _bullets) {
         const auto& collision = _collisions.Get(bullet);
@@ -24,9 +24,16 @@ void CollisionResolveSystem::OnUpdate() {
                 continue;
             }
 
-            entitiesToRemove.insert(bullet);
-            entitiesToRemove.insert(other);
-            gameState->Score++;
+            if (!destroyedAsteroids.insert(other).second) {
+                continue;
+            }
+
+            const int bulletDestroyEvent = world.CreateEntity();
+            _destroyEvents.Add(bulletDestroyEvent, DestroyEvent(bullet));
+            const int asteroidDestroyEvent = world.CreateEntity();
+            _destroyEvents.Add(asteroidDestroyEvent, DestroyEvent(other));
+            const int scoreEvent = world.CreateEntity();
+            _scoreEvents.Add(scoreEvent, ScoreEvent());
             break;
         }
     }
@@ -37,17 +44,17 @@ void CollisionResolveSystem::OnUpdate() {
             if (!_asteroids.Has(other)) {
                 continue;
             }
+            if (destroyedAsteroids.contains(other)) {
+                continue;
+            }
 
-            entitiesToRemove.insert(player);
-            entitiesToRemove.insert(other);
-            gameState->GameOver = true;
+            const int playerDestroyEvent = world.CreateEntity();
+            _destroyEvents.Add(playerDestroyEvent, DestroyEvent(player));
+            const int asteroidDestroyEvent = world.CreateEntity();
+            _destroyEvents.Add(asteroidDestroyEvent, DestroyEvent(other));
+            const int gameOverEvent = world.CreateEntity();
+            _gameOverEvents.Add(gameOverEvent, GameOverEvent());
             break;
-        }
-    }
-
-    for (const int entity : entitiesToRemove) {
-        if (world.IsEntityAlive(entity)) {
-            world.RemoveEntity(entity);
         }
     }
 }
